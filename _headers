@@ -1,0 +1,11 @@
+# Cloudflare Pages response headers
+
+
+/millenniumlayout.css
+  Content-Type: text/css; charset=utf-8
+
+/style.css
+  Content-Type: text/css; charset=utf-8
+
+/calendarsscript.js
+  Content-Type: text/javascript; charset=utf-8

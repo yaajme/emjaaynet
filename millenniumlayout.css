@@ -1,6 +1,12 @@
+@charset "UTF-8";
+
 /* ==========================================================================
-   emjaay.net — millennium layout
+   emjaay.net - millennium layout
    Palette + decor up top (customise freely), structural CSS below.
+
+   NOTE: decorative glyphs below are written as CSS unicode escapes (\xxxx)
+   so the whole file stays pure ASCII. That makes them immune to the
+   charset/encoding mojibake that mangled the old bullets and arrows.
    ========================================================================== */
 
 :root {
@@ -21,7 +27,7 @@
    "Dark-color"       = text, borders, and scrollbar background. */
 
 ul {
-    list-style-type: "✦ ";
+    list-style-type: "\2726  ";   /* U+2726 star + space */
 }
 /* Bullet point in lists. */
 
@@ -34,11 +40,11 @@ em {
 
 h2::before,
 h3::before {
-    content: "⁎*☆ ";
+    content: "\204E*\2606  ";   /* U+204E low asterisk, *, U+2606 white star, space */
 }
 
 h3::after {
-    content: " ☆*⁎";
+    content: " \2606*\204E";     /* space, U+2606 white star, *, U+204E low asterisk */
 }
 
 /* Centred layout (comment these four out to pin everything to the left) */
@@ -191,13 +197,13 @@ ul {
 }
 
 .main a::after {
-    content: "»";
+    content: "\00BB";   /* U+00BB right guillemet */
     font-size: smaller;
     font-weight: normal;
 }
 
 .main a::before {
-    content: "«";
+    content: "\00AB";   /* U+00AB left guillemet */
     font-size: smaller;
     font-weight: normal;
 }
@@ -279,7 +285,7 @@ header .calendar-current-date {
     padding-left: 0;
 }
 
-/* weekday header row sits directly above the dates — merge the shared border */
+/* weekday header row sits directly above the dates - merge the shared border */
 .calendar-body .calendar-weekdays {
     border-bottom: none;
     margin-bottom: 0;
@@ -316,7 +322,7 @@ header .calendar-current-date {
 }
 
 /* ==========================================================================
-   Responsive — desktop is untouched; narrow screens stack cleanly
+   Responsive - desktop is untouched; narrow screens stack cleanly
    ========================================================================== */
 
 @media (max-width: 720px) {
