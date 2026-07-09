@@ -1,4 +1,7 @@
-/*Here's JUST THE COLORS AND DECOR, for you to customize to your aesthetic taste.*/
+/* ==========================================================================
+   emjaay.net — millennium layout
+   Palette + decor up top (customise freely), structural CSS below.
+   ========================================================================== */
 
 :root {
     --main-color: #6a4fbf;          /* deep medium purple background */
@@ -6,46 +9,50 @@
     --mediumlight-color: #f0d3ff;   /* brighter hover lavender */
     --medium-color: #8d6de0;        /* sidebar boxes purple */
     --dark-color: #1a0f2b;          /* almost-black plum for text/borders */
+
+    --shadow: 3px 3px 0 rgba(26, 15, 43, 0.45);   /* crisp retro drop shadow */
+    --shadow-sm: 2px 2px 0 rgba(26, 15, 43, 0.35);
 }
 
-
-
-/*"Main color" = background & scrollbar.
- " *Light-color" = links.
- "Mediumlight-color" = links on hover.
- "Medium-color" = background of sidebar boxes.
- "Dark-color" = text, borders, and scrollbar background.*/
+/* "Main color"       = background & scrollbar.
+   "Light-color"      = links.
+   "Mediumlight-color"= links on hover.
+   "Medium-color"     = background of sidebar boxes.
+   "Dark-color"       = text, borders, and scrollbar background. */
 
 ul {
-    list-style-type: "âœ¦ ";
+    list-style-type: "✦ ";
 }
-/*This is the bullet point in lists.*/
+/* Bullet point in lists. */
 
 i,
 em {
-    font-family: 'WindSong','Vivaldi',cursive;
+    font-family: 'WindSong', 'Vivaldi', cursive;
     font-size: 1.5em;
 }
-/*This makes italicized text cursive and a bit bigger so it's legible. It's a bit silly, so delete it if you want it to be normal italics.*/
-
+/* Makes italics cursive and a bit bigger so they stay legible. Delete for normal italics. */
 
 h2::before,
 h3::before {
-    content: "âŽ*â˜† ";
+    content: "⁎*☆ ";
 }
 
 h3::after {
-    content: " â˜†*âŽ"
+    content: " ☆*⁎";
 }
 
-/* Uncomment this if you want the layout to be centered instead of on the left side of the page:*/
-
-#header, .container, .footer, h1 {
-margin-left: auto;
-margin-right: auto;
+/* Centred layout (comment these four out to pin everything to the left) */
+#header,
+.container,
+.footer,
+h1 {
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/*And here's the rest of the layout. You can fuck with it however you want, too.*/
+/* ==========================================================================
+   Structural layout
+   ========================================================================== */
 
 *,
 html,
@@ -62,7 +69,9 @@ body {
 body {
     background-color: var(--main-color);
     font-family: 'MS UI Gothic', Arial, sans-serif;
-    font-size:10pt;
+    font-size: 10pt;
+    margin: 0;
+    padding: 12px 8px 24px;
 }
 
 ::selection {
@@ -74,6 +83,7 @@ h1 {
     letter-spacing: 15px;
     font-size: 33pt;
     width: 700px;
+    max-width: 100%;
     padding: 5px;
     margin-top: -15px;
     margin-bottom: -12px;
@@ -85,23 +95,30 @@ h2 {
 
 h3 {
     margin: 0;
+    text-shadow: 0 1px 0 rgba(26, 15, 43, 0.25);   /* subtle emboss for crispness */
 }
 
-
 u {
-    text-decoration: dotted underline 1px
+    text-decoration: dotted underline 1px;
 }
 
 a {
     font-weight: bold;
     color: var(--light-color);
     text-decoration: dotted 1px underline;
+    transition: color 0.15s ease, text-shadow 0.15s ease;
 }
 
 a:focus,
 a:hover {
     color: var(--mediumlight-color);
     font-size: unset;
+    text-shadow: 0 0 6px rgba(240, 211, 255, 0.7);   /* soft neon glow on hover */
+}
+
+a:focus-visible {
+    outline: 1px dotted var(--light-color);
+    outline-offset: 2px;
 }
 
 ul {
@@ -113,20 +130,25 @@ ul {
 }
 
 #header {
-width: 700px;
-height: 480px;
+    width: 700px;
+    max-width: 100%;
 }
 
 #header img {
-border: 1px var(--dark-color) solid;
-
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px var(--dark-color) solid;
+    box-shadow: var(--shadow);
 }
 
 .container {
     width: 700px;
+    max-width: 100%;
     display: flex;
     border: 1px var(--dark-color) solid;
-    margin-top: 0px;
+    margin-top: 0;
+    box-shadow: var(--shadow);
 }
 
 .sidebar {
@@ -144,8 +166,8 @@ border: 1px var(--dark-color) solid;
 }
 
 .sidebar p {
-    margin-top:2px;
-    margin-bottom:2px;
+    margin-top: 2px;
+    margin-bottom: 2px;
 }
 
 .sidebarbox {
@@ -156,6 +178,7 @@ border: 1px var(--dark-color) solid;
     max-height: 250px;
     overflow: auto;
     text-align: center;
+    box-shadow: var(--shadow-sm);
 }
 
 .main {
@@ -164,35 +187,34 @@ border: 1px var(--dark-color) solid;
     border-left: 1px solid var(--dark-color);
     border-right: 1px solid var(--dark-color);
     text-align: justify;
-    line-height:1;
+    line-height: 1;
 }
 
 .main a::after {
-    content: "Â»";
+    content: "»";
     font-size: smaller;
     font-weight: normal;
 }
 
 .main a::before {
-    content: "Â«";
+    content: "«";
     font-size: smaller;
     font-weight: normal;
 }
 
 .footer {
     width: 700px;
+    max-width: 100%;
     text-align: center;
     font-size: smaller;
 }
 
 #profilepic {
-width: 100px;
-height: 100px;
-margin: auto;
-margin-bottom: 10px;
-margin-top:10px;
-outline: var(--dark-color) 1px solid;
-outline-offset: 6px;
+    width: 100px;
+    height: 100px;
+    margin: 10px auto;
+    outline: var(--dark-color) 1px solid;
+    outline-offset: 6px;
 }
 
 .music {
@@ -208,27 +230,24 @@ outline-offset: 6px;
 }
 
 .marquee span:hover {
-    animation-play-state: paused
+    animation-play-state: paused;
 }
 
 @keyframes marquee {
-    0% {
-        transform: translate(0, 0);
-    }
-
-    100% {
-        transform: translate(-100%, 0);
-    }
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
 }
 
-
-/*Calendar stuff*/
+/* ==========================================================================
+   Calendar
+   ========================================================================== */
 
 .calendar-container {
     background-color: var(--medium-color);
     width: 150px;
     border-radius: 2px;
     border: 1px var(--dark-color) solid;
+    box-shadow: var(--shadow-sm);
 }
 
 .calendar-container header {
@@ -236,7 +255,7 @@ outline-offset: 6px;
     padding: 2px;
 }
 
-.calendar-container>header>p {
+.calendar-container > header > p {
     margin: 0;
     text-align: center;
 }
@@ -260,19 +279,25 @@ header .calendar-current-date {
     padding-left: 0;
 }
 
+/* weekday header row sits directly above the dates — merge the shared border */
+.calendar-body .calendar-weekdays {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
 .calendar-body .calendar-dates {
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
 .calendar-body li {
     width: calc(100% / 7);
     font-size: 0.8rem;
-    color: #414141;
+    color: var(--dark-color);
 }
 
 .calendar-body .calendar-weekdays li {
     cursor: default;
-    font-weight: 500;
+    font-weight: 700;
 }
 
 .calendar-body .calendar-dates li {
@@ -281,10 +306,48 @@ header .calendar-current-date {
 }
 
 .calendar-dates li.inactive {
-    color: #dcdcdc;
+    color: rgba(26, 15, 43, 0.35);   /* faded, but tied to the palette */
 }
 
 .calendar-dates li.active {
     font-weight: bolder;
+    color: var(--light-color);
     text-decoration: underline wavy 1px;
+}
+
+/* ==========================================================================
+   Responsive — desktop is untouched; narrow screens stack cleanly
+   ========================================================================== */
+
+@media (max-width: 720px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar,
+    .main {
+        width: 100%;
+    }
+
+    .main {
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid var(--dark-color);
+        border-bottom: 1px solid var(--dark-color);
+    }
+
+    .sidebarbox,
+    .calendar-container,
+    .music {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .marquee span {
+        animation: none;
+        padding-left: 0;
+    }
 }
