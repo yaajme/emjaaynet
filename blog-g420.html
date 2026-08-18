@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>-emjaay- / winDAS hell..</title>
+
+    <meta name="description" content="Calibrating a Sony CPD-G420 Trinitron with WinDAS — seven passes, six wrong theories, and what actually fixed it.">
+    <meta name="theme-color" content="#6a4fbf">
+
+    <!-- Social sharing preview -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="winDAS hell.. — calibrating a CPD-G420">
+    <meta property="og:description" content="Seven passes, six wrong theories, and two things that aren't written down anywhere.">
+    <meta property="og:image" content="https://i.postimg.cc/QCYxtTGh/Untitled-1.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="https://i.postimg.cc/ZR2SpzKq/pillico.png">
+    <link rel="stylesheet" href="millenniumlayout.css" type="text/css" media="all">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.upset.dev">
+    <link href="https://fonts.upset.dev/css2?family=WindSong:wght@400;500&family=Zen+Kaku+Gothic+Antique&display=swap" rel="stylesheet">
+
+    <!-- page-scoped tweaks so long posts stay readable in the 350px column -->
+    <style>
+        .post {
+            text-align: left;
+            line-height: 1.45;
+        }
+
+        .post h4 {
+            margin: 20px 0 6px;
+            font-size: 10pt;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 0 rgba(26, 15, 43, 0.25);
+        }
+
+        .post h4::before {
+            content: "\203A ";   /* U+203A single right guillemet */
+        }
+
+        .post p {
+            margin: 0 0 10px;
+        }
+
+        .post ul {
+            margin: 0 0 10px;
+            line-height: 1.35;
+        }
+
+        .post .meta {
+            font-size: 8.5pt;
+            margin-bottom: 16px;
+        }
+
+        .post .box {
+            border: 1px solid var(--dark-color);
+            background-color: var(--medium-color);
+            padding: 8px 10px;
+            margin: 0 0 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .post .box p:last-child,
+        .post .box ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .post table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8.5pt;
+            margin: 0 0 12px;
+        }
+
+        .post th,
+        .post td {
+            border: 1px solid var(--dark-color);
+            padding: 3px 5px;
+            text-align: left;
+        }
+
+        .post th {
+            background-color: var(--medium-color);
+        }
+
+        .post code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9pt;
+        }
+
+        .post hr {
+            border: none;
+            border-top: 1px dotted var(--dark-color);
+            margin: 22px 0;
+        }
+
+        /* gallery - drop <figure> blocks into .gallery and they tile themselves */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 12px;
+        }
+
+        .gallery figure {
+            width: calc(50% - 4px);
+            margin: 0;
+            border: 1px solid var(--dark-color);
+            background-color: var(--medium-color);
+            padding: 5px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* add class="wide" to a figure to make it full width */
+        .gallery figure.wide {
+            width: 100%;
+        }
+
+        .gallery img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--dark-color);
+        }
+
+        .gallery figcaption {
+            font-size: 8pt;
+            line-height: 1.3;
+            margin-top: 4px;
+            text-align: left;
+        }
+
+        /* strip the guillemets from image links so they don't sit next to a photo */
+        .gallery a::before,
+        .gallery a::after {
+            content: none;
+        }
+
+        @media (max-width: 720px) {
+            .gallery figure {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header">
+        <a href="index.html"><img src="https://i.postimg.cc/QCYxtTGh/Untitled-1.png" alt="emjaay header logo"></a>
+    </div>
+
+    <div class="container">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="sidebar">
+
+            <h3>About me</h3>
+            <div class="sidebarbox">
+                <img src="https://i.postimg.cc/HsPVWfdS/411869e23cfdd15bd36748b7ba6f868600702658-full.jpg" id="profilepic" alt="profile icon" loading="lazy">
+                <p>
+                    <b>Name:</b> emjaay<br>
+                    <b>Age:</b> 26<br>
+                    <b>Singer / Songwriter</b>
+                </p>
+            </div>
+
+            <h3>Listening</h3>
+            <div class="music marquee">
+                <span>
+                    <img src="https://i.postimg.cc/52gWpCNT/a-audio.gif" alt="audio icon" loading="lazy">
+                    gone with the wind - architects
+                </span>
+            </div>
+
+            <h3>Posts</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li><a href="blog.html">all posts</a></li>
+                </ul>
+            </div>
+
+            <h3>Updates</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li>18.08.2026: added a blog!</li>
+                    <li>09.07.2026: migrated to emjaay.net</li>
+                    <li>10.06.2026: Added collections!</li>
+                    <li>15.11.2025: New layout.</li>
+                    <li>15.11.2025: site made in neocities..</li>
+                </ul>
+            </div>
+
+            <h3>Visitors</h3>
+            <!-- CuterCounter -->
+            <a href="https://smallcounter.com">
+                <img src="https://smallcounter.com/count.php?c_style=123&id=1763185424" alt="web counter" loading="lazy">
+            </a>
+            <br>
+            <a href="https://smallcounter.com" style="font-size:9px;">hit counter</a>
+            <br>
+
+        </div>
+        <!-- END LEFT SIDEBAR -->
+
+        <!-- MAIN CONTENT -->
+        <div class="main">
+
+            <h3>blog;</h3>
+            <br>
+            <ul>
+                <li><a href="blog.html">(BACK TO BLOG)</a></li>
+            </ul>
+            <br><br>
+
+            <div class="post" id="crt">
+
+                <h3>winDAS hell..;</h3>
+                <p class="meta">
+                    18.08.2026 &mdash; sony cpd-g420 / cr1 chassis / winDAS
+                </p>
+
+                <p>
+                    I purchased and shipped a 19" Sony Trinitron from Victoria, AUS in insanely good condition.
+				    The monitor arrived damaged, the unit had been dropped in transit. Stand smashed, front bezel cracked, side chassis smashed in.
+					I went to work checking through everything, the tube and apeture grille were still healthy. Convergence, purity and geometry was completely out of alignment though..
+					
+					Over the last week I have learnt a lot about these high end CR1 Chassis monitors, including things that aren't documented in any crack of the internet. anywhere. Here's all of it.
+                </p>
+
+                <h4>the setup</h4>
+                <p>
+                    The G420 is a CR1-chassis Trinitron from about 2001, mine is specifically manufactured in the 39th week (late sept) of 2002. 
+					Like most Sony CRTs of the era it has a service port on the back - a 4-pin TTL-level serial header - and Sony's internal alignment software, WinDAS, can talk to it and rewrite the
+                    EEPROM that holds every calibration value in the monitor.
+					
+					(btw winDAS is a horrible shitty software from the late 90s and early 2000s, please avoid using it unless you have to..)
+                </p>
+                <ul>
+                    <li>serial-to-TTL adapter (FTDI) on COM3</li>
+                    <li>X-Rite i1Display Pro Colorimeter</li>
+                    <li>HCFR 3.5.1.4 for measurement + patterns</li>
+                    <li>1600x1200 @ 85Hz, 106.25 kHz horizontal VESA standard as requested by the Sony Procedures.</li>
+                </ul>
+                <p>
+                    The relevant procedure for my CPD-G420 is <code>cr1_19wb.PRC</code> -
+                    White Balance Adjustment, usually called WPB. It walks you
+                    through cutoff and drive adjustments for each of the three
+                    colour temperature presets while you sit there with a meter
+                    on the glass, matching Sony's factory targets:
+                </p>
+
+                <table>
+                    <tr><th>preset</th><th>x</th><th>y</th><th>Y (cd/m&sup2;)</th></tr>
+                    <tr><td>9300K</td><td>.283</td><td>.298</td><td>112</td></tr>
+                    <tr><td>6500K</td><td>.313</td><td>.329</td><td>97</td></tr>
+                    <tr><td>5000K</td><td>.346</td><td>.359</td><td>87</td></tr>
+                </table>
+
+                <h4>the problem</h4>
+                <p>
+                    Every single step inside the procedure landed on target.
+                    dE 0.2, dE 0.4, occasionally dE 0.1. Textbook stuff.. there are guides out there explaining the whole process, albeit missing some of what I'd consider very important and helpful information..
+                </p>
+                <p>
+                    Then I'd exit, set the monitor to 6500K, measure the same
+                    100 IRE white with the same meter and the same pattern
+                    - and get x .3215 / y .3483 instead of .313 / .329.
+                    Off by about +0.009 x and +0.019 y. Every time. All three
+                    presets shifted by almost exactly the same amount, which is
+                    the signature of one common cause rather than three separate
+                    mistakes.
+                </p>
+                <div class="box">
+                    <p>
+                        <b>the thing that made this hard:</b> the monitor measured
+                        correctly while WinDAS was driving it and incorrectly the
+                        moment it went back to normal operation. Same stimulus.
+                        Same meter. Same registers.
+                    </p>
+                </div>
+
+                <h4>six theories that were wrong</h4>
+                <p>
+                    Worth listing, because ruling things out with actual
+                    measurements is most of what this was:
+                </p>
+                <ul>
+                    <li><b>10% window vs fullscreen patterns.</b> Dead - I'd
+                        measured calibration and verification the same way. Most guides show HCFR being used with a 10% window.li>
+                    <li><b>G2 set too high, raising the black floor.</b> Dead by
+                        arithmetic. A 0.674 cd/m&sup2; pedestal on 87 cd/m&sup2;
+                        white moves y by 0.0009. I needed 0.018.</li>
+                    <li><b>Final Setting corrupting the data.</b> Dead - the
+                        error was fully present in a DAT saved before
+                        running it.</li>
+                    <li><b>Stored OSD user adjustments.</b> Dead - full OSD
+                        reset moved the white point by 0.001.</li>
+                    <li><b>Brightness / black level.</b> Dead - dropping black
+                        from 0.679 to 0.008 cd/m&sup2; (contrast 135:1 to 9391:1)
+                        changed 100 IRE by less than 0.001.</li>
+                    <li><b>Contrast endpoint interpolation.</b> Dead - the
+                        error persists at contrast 100.</li>
+                </ul>
+                <p>
+                    I also checked additivity: measuring the red, green and blue
+                    guns separately and summing them predicted the white point to
+                    within a thousandth of what the monitor actually produced. So
+                    the tube is linear, there's no beam-limiter compression, and
+                    the error is purely a gun balance problem.. Blue was
+                    delivering 84.4% of what D65 needs, which on its own accounts
+                    for the entire shift.
+                </p>
+
+                <h4>reading the EEPROM</h4>
+                <p>
+                    WinDAS DAT files turn out to be plain fixed-width text.
+                    12533 bytes, a header, then NUL-terminated section labels with
+                    decimal integers right-aligned in 7-character fields. Which
+                    means you can diff them. ;) 
+                </p>
+                <p>
+                    Sections are <code>Fact Free</code>, <code>COLOR</code>,
+                    <code>UMT</code>, <code>TDT</code>, <code>SCAP1/2</code>,
+                    <code>Reg_8_1</code> through <code>Reg_8_5</code>, and
+                    <code>Reg_16_1</code>. Almost none of that is documented
+                    publicly. What I worked out by diffing a dozen backups:
+                </p>
+                <ul>
+                    <li><code>COLOR</code> holds 13 fields x 3 modes, ordered
+                        5000 / 6500 / 9300. Field 0 is red drive (fixed at 220),
+                        1 and 2 are green and blue drive, 3&ndash;8 are the
+                        cutoffs, then CONT_MIN and the two CmaxB values. Every
+                        number matched what I'd dialled in on screen.</li>
+                    <li><code>Reg_8_1</code> holds the ABL (auto brightness
+                        limiter) parameters at fields 106&ndash;108, plus G2.</li>
+                    <li><code>UMT</code> is the user mode table - 30 slots of
+                        17 fields, one per video timing, holding your per-resolution
+                        geometry.</li>
+                </ul>
+
+                <h4>finding #1: ABL</h4>
+                <p>
+                    One of my earlier DAT files clamped fullscreen white to
+                    18 cd/m&sup2; with the beam limiter audibly hunting. I couldn't
+                    get near the 112 cd/m&sup2; drive target no matter what I tried during the WPB procedure.
+                </p>
+                <table>
+                    <tr><th>state</th><th>SHUTD_L</th><th>C_L_93</th><th>C_L_50</th></tr>
+                    <tr><td>factory</td><td>166</td><td>124</td><td>100</td></tr>
+                    <tr><td>broken</td><td>89</td><td>47</td><td>44</td></tr>
+                    <tr><td>good</td><td>175</td><td>133</td><td>110</td></tr>
+                </table>
+                <p>
+                    Half the factory values, and the monitor won't produce light.
+                    I found a Dell P992 owner on the VOGONS forums hitting the same thing after a
+                    third-party calibration and fixed it by copying the three
+                    values back from his backup. If your CRT suddenly dims hard on
+                    white content after a WPB, that's where to look.
+                </p>
+                <p>
+                    This also meant my first six attempts weren't independent
+                    - each one started from the previous one's damage. The
+                    "repeatable" error I'd been chasing was partly just damage
+                    compounding.
+                </p>
+
+                <h4>finding #2: run it twice</h4>
+                <p>
+                    This is the one that actually solved it, and it isn't in any
+                    guide I saw anywhere on the internet, I scoured forum posts, videos etc.. nothing.
+                </p>
+                <div class="box">
+                    <p>
+                        <b>WPB values don't reliably commit on a single pass.</b>
+                        Run <code>cr1_19wb.PRC</code>, and when it finishes, run it
+                        again immediately - without reloading a DAT in
+                        between. Just to repeat - in order for values to be applied correctly, you need to finish WPB, press "OK", "EXIT", "SAVE TO DAT", then "PROCEDURE" -> Re-run the WBP again without doing the finalization procedure.
+                    </p>
+                </div>
+                <p>
+                    A CPD-G520 owner had written this on reddit four years ago and
+                    nobody picked it up: <b>"the settings after completing the
+                    final steps would never save properly... I have always had to
+                    do the WPB procedure twice anyway."</b> Same chassis as mine.
+                </p>
+                <p>
+                    There's a mechanism for it too. Within each temperature
+                    section the order is Cutoff Max, Drive, Cutoff Min, Drive
+                    again. Cutoff Max is set once, early, and never revisited after
+                    the drives change - so a residual is baked in by
+                    construction. A second pass sets Cutoff Max against the drives
+                    the first pass established. Diffing my two passes shows exactly
+                    that: cutoffs up a few counts, CmaxBmax down from 103 to 99,
+                    every mode moving the same direction.
+                </p>
+                <p>
+                    Because I reset to the factory DAT before every attempt, I had
+                    run seven first passes and never a second one, which wasted over 10 hours of my time.
+                </p>
+
+                <h4>finding #3: exit properly</h4>
+                <p>
+                    After one session the OSD locked me out entirely - key
+                    icon in the bottom left, no menu access, and brightness and geometry stopped
+                    persisting across power cycles.
+                </p>
+                <p>
+                    From the found MCbx's Trinitron notes: WinDAS locks the OSD while
+                    programming, and releases it during a specific exit sequence.
+                    Run Final Setting with a 1600x1200 signal, then close every
+                    dialog with its own <b>Exit button, never the X in the
+                    corner</b>. That's when the lock lifts and the CPU commits.
+                </p>
+                <p>
+                    Byte-diffing before and after Final Setting confirms it: the
+                    procedure writes nothing to your calibration at all. Every
+                    colour value, every ABL value, identical. The only thing that
+                    changes in the entire 12KB file is three flag fields at the tail
+                    of <code>Reg_8_5</code>, going from <code>0, 2, 0</code> to
+                    <code>1, 2, 1</code>. That's the key-lock state. You cannot use the OSD at all if this is written.
+                </p>
+
+                <h4>finding #4: geometry</h4>
+                <p>
+                    WPB wipes the user mode table. My UMT went from 15 populated
+                    slots to 3 - only the factory presets survive, filled
+                    with an invalid marker (<code>2047, 16383, 255...</code>). So
+                    every per-resolution geometry adjustment you've ever made is
+                    gone after a calibration. Expect it; it's not a fault.
+                </p>
+                <p>
+                    Restoring the table from a factory DAT didn't help on its own.
+                    What did: defining my resolutions in CRU with GTF timings
+                    instead of CVT in the Nvidia panel, and dropping the refresh
+                    rates. 800x600 @ 165Hz and 640x480 @ 160Hz are at or past this
+                    monitor's vertical ceiling, and it won't allocate a user mode
+                    for a timing it's running out of spec. At 120Hz everything
+                    sticks. If you are using custom resolutions and run into trouble with saving geometry for them - reduce the refresh rates, 
+					and if that doesn't work - check the UMT section of your EEPROM using winDAS.
+                </p>
+
+                <h4>where it landed</h4>
+                <table>
+                    <tr><th>state</th><th>x</th><th>y</th><th>Y</th></tr>
+                    <tr><td>factory</td><td>.3085</td><td>.3446</td><td>&mdash;</td></tr>
+                    <tr><td>single pass</td><td>.3215</td><td>.3483</td><td>90</td></tr>
+                    <tr><td>double pass</td><td>.3133</td><td>.3304</td><td>72</td></tr>
+                    <tr><td>final</td><td>.3140</td><td>.3300</td><td>101</td></tr>
+                </table>
+                <p>
+                    D65 is .3127 / .3290. The final result is dE 0.8 with RGB
+                    balance at 101.0 / 99.8 / 99.2, black at 0.005 cd/m&sup2;, and
+                    grayscale tracking holding within 0.004 across the whole ramp
+                    &mdash; against 0.066 of drift in the factory state.
+                </p>
+                <p>
+                    I tried putting a DisplayCAL LUT on top afterwards and it made
+                    things very slightly <b>worse</b>. When the hardware is inside
+                    a few thousandths, gamma table quantisation costs you more than
+                    the correction gains. So: no LUT. The tube is just correct now.
+                </p>
+
+                <hr>
+
+                <h4>the short version</h4>
+                <div class="box">
+                    <ul>
+                        <li>fullscreen patterns, 0 IRE BLACK PATTERN for Cutoff Max</li>
+                        <li>set G2 in a dark room with a meter, not by eye</li>
+                        <li>wait PROPERLY at the ABL stabilise step, I MEAN PROPERLY. WAIT 1-2 MINUTES BEFORE CONTINUING</li>
+                        <li><b>run WPB twice in a row</b>, no DAT reload between</li>
+                        <li>final Setting on 1600x1200, exit via Exit buttons</li>
+                        <li>back up your original DAT before any of this</li>
+                        <li>expect to redo all your geometry afterwards</li>
+                    </ul>
+                </div>
+                <p>
+                    Twenty-five years old and it measures better than it did
+                    leaving the factory. Worth the two days!
+                </p>
+
+                <hr>
+
+                <h4>gallery</h4>
+                <p>
+                    Screenshots and photos from the process. Click any of them
+                    for the full-size version.
+                </p>
+
+                <div class="gallery">
+
+                    <!-- ============================================
+                         TO ADD AN IMAGE: copy one <figure> block below,
+                         paste in your image URL twice (once in href for the
+                         full-size link, once in src for the thumbnail),
+                         and write a caption.
+
+                         Add class="wide" to the <figure> tag for a
+                         full-width image instead of a half-width one:
+                         <figure class="wide"> ... </figure>
+                         ============================================ -->
+
+                    <figure>
+                        <a href="https://i.postimg.cc/DfxMbsB6/20260811-210547.jpg" target="_blank" rel="noopener">
+                            <img src="https://i.postimg.cc/DfxMbsB6/20260811-210547.jpg" alt="" loading="lazy">
+                        </a>
+                        <figcaption>Serviceport pins</figcaption>
+                    </figure>
+
+                    <figure>
+                        <a href="https://i.postimg.cc/05VBJmcX/20260812-112020.jpg" target="_blank" rel="noopener">
+                            <img src="https://i.postimg.cc/05VBJmcX/20260812-112020.jpg" alt="" loading="lazy">
+                        </a>
+                        <figcaption>front bezel internal plastic weld + metal inserts</figcaption>
+                    </figure>
+
+                    <figure>
+                        <a href="https://i.postimg.cc/Kc0HgLJQ/20260812-112024.jpg" target="_blank" rel="noopener">
+                            <img src="https://i.postimg.cc/Kc0HgLJQ/20260812-112024.jpg" alt="" loading="lazy">
+                        </a>
+                        <figcaption>side shell internal plastic weld + metal inserts</figcaption>
+                    </figure>
+
+                    <figure>
+                        <a href="https://i.postimg.cc/h4257xpb/20260812-112034.jpg" target="_blank" rel="noopener">
+                            <img src="https://i.postimg.cc/h4257xpb/20260812-112034.jpg" alt="" loading="lazy">
+                        </a>
+                        <figcaption>front bezel after weld + metal reinforcement fixes</figcaption>
+                    </figure>
+
+                    <figure>
+                        <a href="https://i.postimg.cc/ryfPtWQS/20260812-112038.jpg" target="_blank" rel="noopener">
+                            <img src="https://i.postimg.cc/ryfPtWQS/20260812-112038.jpg" alt="" loading="lazy">
+                        </a>
+                        <figcaption>size shell after weld + metal insert reinforcements</figcaption>
+                    </figure>
+
+                    <figure>
+                        <a href="https://i.postimg.cc/BZmV1DMz/Messenger-creation-42D2D825-6A1B-40BE-B97F-DD58528AA98C.png" target="_blank" rel="noopener">
+                            <img src="https://i.postimg.cc/BZmV1DMz/Messenger-creation-42D2D825-6A1B-40BE-B97F-DD58528AA98C.png" alt="" loading="lazy">
+                        </a>
+                        <figcaption>winDAS adjustment in progress</figcaption>
+                    </figure>
+
+                    <figure>
+                        <a href="https://i.postimg.cc/6qbbJJ8W/Messenger-creation-B8E2405A-393F-4528-A37F-3E745E0E48E6.jpg" target="_blank" rel="noopener">
+                            <img src="https://i.postimg.cc/6qbbJJ8W/Messenger-creation-B8E2405A-393F-4528-A37F-3E745E0E48E6.jpg" alt="" loading="lazy">
+                        </a>
+                        <figcaption>damaged stand before re-weld + reinforcement fixes</figcaption>
+                    </figure>
+					
+					<figure>
+                        <a href="https://i.postimg.cc/rpS88gGf/terrari.jpg" target="_blank" rel="noopener">
+                            <img src="https://i.postimg.cc/rpS88gGf/terrari.jpg" alt="" loading="lazy">
+                        </a>
+                        <figcaption>image after successful WPB calibration @ 1024x768 @ 120hz.</figcaption>
+                    </figure>
+
+                </div>
+
+                <hr>
+                <ul>
+                    <li><a href="blog.html">(BACK TO BLOG)</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+        <!-- END MAIN -->
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="sidebar">
+
+            <h3>Today</h3>
+            <!-- Calendar -->
+            <div class="calendar-container">
+                <header class="calendar-header">
+                    <p class="calendar-current-date"></p>
+                </header>
+
+                <div class="calendar-body">
+                    <ul class="calendar-weekdays">
+                        <li>Su</li><li>Mo</li><li>Tu</li><li>We</li><li>Th</li><li>Fr</li><li>Sa</li>
+                    </ul>
+                    <ul class="calendar-dates"></ul>
+                </div>
+
+                <script src="calendarsscript.js"></script>
+            </div>
+
+            <h3>Navigation</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="https://steamcommunity.com/id/emjaay/">Steam</a></li>
+                    <li><a href="https://www.youtube.com/@emjaay">Youtube</a></li>
+                    <li><a href="https://www.faceit.com/en/players/-emjaay">Faceit</a></li>
+                    <li><a href="https://open.spotify.com/artist/1hd1RSDAWlDVUuThOrz97I">Spotify</a></li>
+                    <li><a href="https://soundcloud.com/emjaays/">Soundcloud</a></li>
+                </ul>
+            </div>
+
+            <h3>Contact</h3>
+            <div class="sidebarbox">
+                <p>Socials</p>
+                <p>youtube: @emjaay</p>
+                <p>discord: @.emjaay</p>
+            </div>
+
+            <h3>uhh</h3>
+            <div class="sidebarbox">
+                <p>nothing here... yet.</p>
+            </div>
+
+        </div>
+        <!-- END RIGHT SIDEBAR -->
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>get gud.</p>
+    </div>
+
+</body>
+</html>
