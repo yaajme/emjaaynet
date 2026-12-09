@@ -59,7 +59,7 @@
         var newest = 0;
 
         function machine(name, rec) {
-            if (!rec) return { line: row(name, null), fresh: false };
+            if (!rec) return { line: row(name, null) };
             newest = Math.max(newest, rec.seen);
             var fresh = now - rec.seen < STALE_MS;
             var extra = null;
@@ -69,28 +69,10 @@
             } else if (!fresh) {
                 extra = 'last seen ' + fmtAgo(now - rec.seen);
             }
-            return { line: row(name, fresh, extra), fresh: fresh };
+            return { line: row(name, fresh, extra) };
         }
 
-        var sat = machine('SaturnV', m.saturnv);
-        frag.appendChild(sat.line);
-
-        /* Turtle WoW runs on SaturnV: if SaturnV has gone quiet, so has the server */
-        if (m.saturnv && m.saturnv.wow_online != null) {
-            var wowUp = sat.fresh && m.saturnv.wow_online;
-            var bots = wowUp && m.saturnv.wow_bots != null ? m.saturnv.wow_bots + ' bots' : null;
-            frag.appendChild(row('turtle wow', wowUp, bots));
-        } else {
-            frag.appendChild(row('turtle wow', null));
-        }
-
-        frag.appendChild(machine('ZimaCube', m.zimacube).line);
-
-        var build = (m.zimacube && m.zimacube.gbc2ws) || (m.saturnv && m.saturnv.gbc2ws);
-        var gp = el('p');
-        gp.appendChild(el('b', null, 'gbc2ws'));
-        gp.appendChild(document.createTextNode(': ' + (build || '?')));
-        frag.appendChild(gp);
+        frag.appendChild(machine('SaturnV', m.saturnv).line);
 
         if (newest) frag.appendChild(el('p', 'lab-dim', 'updated ' + fmtAgo(now - newest)));
 

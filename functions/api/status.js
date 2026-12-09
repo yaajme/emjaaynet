@@ -11,7 +11,7 @@
    ========================================================================== */
 
 /* Only these machines are accepted. Anything else is rejected. */
-const MACHINES = ['saturnv', 'zimacube'];
+const MACHINES = ['saturnv'];
 
 /* Never store more than this, whatever gets sent */
 const MAX_BODY = 2048;
@@ -39,9 +39,6 @@ function clean(body) {
     const out = {};
     const int = (v) => Number.isInteger(v) && v >= 0 && v < 1e9;
     if (int(body.uptime)) out.uptime = body.uptime;
-    if (typeof body.wow_online === 'boolean') out.wow_online = body.wow_online;
-    if (int(body.wow_bots)) out.wow_bots = body.wow_bots;
-    if (typeof body.gbc2ws === 'string' && /^[A-Za-z0-9._-]{1,16}$/.test(body.gbc2ws)) out.gbc2ws = body.gbc2ws;
     return out;
 }
 
