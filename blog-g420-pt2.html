@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>-emjaay- / winDAS hell pt.2..</title>
+
+    <meta name="description" content="Why the LANDING options vanished from my Sony CPD-G420 after WinDAS Final Setting, and how to get them back.">
+    <meta name="theme-color" content="#6a4fbf">
+
+    <!-- Social sharing preview -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="winDAS hell pt.2.. — where did LANDING go?">
+    <meta property="og:description" content="One byte, the wrong model entry, and the earth's magnetic field.">
+    <meta property="og:image" content="https://i.postimg.cc/QCYxtTGh/Untitled-1.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="https://i.postimg.cc/ZR2SpzKq/pillico.png">
+    <link rel="stylesheet" href="millenniumlayout.css" type="text/css" media="all">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.upset.dev">
+    <link href="https://fonts.upset.dev/css2?family=WindSong:wght@400;500&family=Zen+Kaku+Gothic+Antique&display=swap" rel="stylesheet">
+
+    <!-- page-scoped tweaks so long posts stay readable in the 350px column -->
+    <style>
+        .post {
+            text-align: left;
+            line-height: 1.45;
+        }
+
+        .post h4 {
+            margin: 20px 0 6px;
+            font-size: 10pt;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 0 rgba(26, 15, 43, 0.25);
+        }
+
+        .post h4::before {
+            content: "\203A ";   /* U+203A single right guillemet */
+        }
+
+        .post p {
+            margin: 0 0 10px;
+        }
+
+        .post ul {
+            margin: 0 0 10px;
+            line-height: 1.35;
+        }
+
+        .post .meta {
+            font-size: 8.5pt;
+            margin-bottom: 16px;
+        }
+
+        .post .box {
+            border: 1px solid var(--dark-color);
+            background-color: var(--medium-color);
+            padding: 8px 10px;
+            margin: 0 0 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .post .box p:last-child,
+        .post .box ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .post table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8.5pt;
+            margin: 0 0 12px;
+        }
+
+        .post th,
+        .post td {
+            border: 1px solid var(--dark-color);
+            padding: 3px 5px;
+            text-align: left;
+        }
+
+        .post th {
+            background-color: var(--medium-color);
+        }
+
+        .post code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9pt;
+        }
+
+        .post hr {
+            border: none;
+            border-top: 1px dotted var(--dark-color);
+            margin: 22px 0;
+        }
+
+        /* gallery - drop <figure> blocks into .gallery and they tile themselves */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 12px;
+        }
+
+        .gallery figure {
+            width: calc(50% - 4px);
+            margin: 0;
+            border: 1px solid var(--dark-color);
+            background-color: var(--medium-color);
+            padding: 5px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* add class="wide" to a figure to make it full width */
+        .gallery figure.wide {
+            width: 100%;
+        }
+
+        .gallery img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--dark-color);
+        }
+
+        .gallery figcaption {
+            font-size: 8pt;
+            line-height: 1.3;
+            margin-top: 4px;
+            text-align: left;
+        }
+
+        /* strip the guillemets from image links so they don't sit next to a photo */
+        .gallery a::before,
+        .gallery a::after {
+            content: none;
+        }
+
+        @media (max-width: 720px) {
+            .gallery figure {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header">
+        <a href="index.html"><img src="https://i.postimg.cc/QCYxtTGh/Untitled-1.png" alt="emjaay header logo"></a>
+    </div>
+
+    <div class="container">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="sidebar">
+
+            <h3>About me</h3>
+            <div class="sidebarbox">
+                <img src="https://i.postimg.cc/HsPVWfdS/411869e23cfdd15bd36748b7ba6f868600702658-full.jpg" id="profilepic" alt="profile icon" loading="lazy">
+                <p>
+                    <b>Name:</b> emjaay<br>
+                    <b>Age:</b> 26<br>
+                    <b>Singer / Songwriter</b>
+                </p>
+            </div>
+
+            <h3>Listening</h3>
+            <div class="music marquee">
+                <span>
+                    <img src="https://i.postimg.cc/52gWpCNT/a-audio.gif" alt="audio icon" loading="lazy">
+                    gone with the wind - architects
+                </span>
+            </div>
+
+            <h3>Posts</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li><a href="blog.html">all posts</a></li>
+                </ul>
+            </div>
+
+            <h3>Updates</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li>09.12.2026: winDAS hell pt.2</li>
+                    <li>18.08.2026: added a blog!</li>
+                    <li>09.07.2026: migrated to emjaay.net</li>
+                    <li>10.06.2026: Added collections!</li>
+                    <li>15.11.2025: New layout.</li>
+                    <li>15.11.2025: site made in neocities..</li>
+                </ul>
+            </div>
+
+            <h3>Visitors</h3>
+            <!-- CuterCounter -->
+            <a href="https://smallcounter.com">
+                <img src="https://smallcounter.com/count.php?c_style=123&id=1763185424" alt="web counter" loading="lazy">
+            </a>
+            <br>
+            <a href="https://smallcounter.com" style="font-size:9px;">hit counter</a>
+            <br>
+
+        </div>
+        <!-- END LEFT SIDEBAR -->
+
+        <!-- MAIN CONTENT -->
+        <div class="main">
+
+            <h3>blog;</h3>
+            <br>
+            <ul>
+                <li><a href="blog.html">(BACK TO BLOG)</a></li>
+            </ul>
+            <br><br>
+
+            <div class="post" id="crt">
+
+                <h3>winDAS hell pt.2..;</h3>
+                <p class="meta">
+                    09.12.2026 &mdash; sony cpd-g420 / cr1 chassis / winDAS / LCC
+                </p>
+
+                <p>
+                    If you haven't read <a href="blog-g420.html">part 1</a>, start there. Short version: a dropped
+                    G420, way too many WPB passes, and eventually a tube that measures better than it did leaving the factory.
+                </p>
+                <p>
+                    I thought I was done. Then I went into the OSD to tweak the corners and the <b>LANDING</b> options
+                    were just... gone. Not greyed out. Not moved. Gone. On top of that I had a faint green tint in the top right
+                    corner and a bow along the top edge that the geometry menu wouldn't fully pull out.
+                </p>
+                <p>
+                    Nobody on the internet had an answer for this one either.. so here's another month of my life
+                    in one blog post.
+                </p>
+
+                <h4>what landing actually is</h4>
+                <p>
+                    The earth's magnetic field bends the electron beams on their way to the screen. How much, and which way,
+                    depends on where on the planet the monitor is sitting - so Sony built hemisphere-specific variants of
+                    these monitors. The G520 service manual literally lists US, Canadian, N. Hemisphere, S. Hemisphere and
+                    Equator models on the title page.
+                </p>
+                <p>
+                    The CR1 chassis has an earth-magnetism correction system (Sony calls it <b>LCC</b> in the service data),
+                    and the LANDING items in the OSD are the user-facing controls for it. Purity problems from bad landing show
+                    up at the edges and corners first.. which is exactly where my green tint was.
+                </p>
+
+                <h4>wrong turns (again)</h4>
+                <p>
+                    Same as last time, ruling things out was most of the work:
+                </p>
+                <ul>
+                    <li><b>the model selection / destination byte.</b> WinDAS has a destination byte in the model data
+                        (<code>N</code> / <code>S</code> / <code>0</code> / <code>J</code>), and the G420 has four entries in
+                        the model list: plain CPD-G420, (SH), (EQ) and (J). My rear label has no suffix, so I'd been using the
+                        plain entry for everything. Seemed suspicious.. but then Roger's monitor came into it.</li>
+                    <li><b>"LANDING is SH-only".</b> Dead. Roger has an Australian CPD-G520 - the <b>internal</b> label reads
+                        <code>CPD-G520/1 AU1</code> - and it shows up in WinDAS as a plain CPD-G520 with no hemisphere suffix.
+                        It has LANDING. So the menu isn't tied to which model entry you pick.</li>
+                    <li><b>the Reg_8_4 block.</b> Dead. Final Setting had zeroed a factory block in <code>Reg_8_4</code> on my
+                        monitor, which looked like a great suspect. Roger's has that block zeroed too and still has LANDING.</li>
+                    <li><b>correlating DAT files.</b> I diffed mine against the two LANDING-present files I had and patched a
+                        single flag byte that differed. That's n=3 and one of them is a different model.. it's a guess, not a
+                        mechanism. I stopped guessing at this point.</li>
+                </ul>
+
+                <h4>the name table</h4>
+                <p>
+                    In part 1 I worked out what most of the DAT fields were by diffing backups. That only gets you so far. The
+                    actual parameter names live in the chassis files that ship with WinDAS, and for my monitor that's
+                    <code>CR1.ec2</code>. Pull the strings out of it in order and you get a name for every field in every
+                    register block.
+                </p>
+                <p>
+                    <code>Reg_8_1</code> field 158 is <b><code>LCC_SW</code></b> - the earth-magnetism correction enable.
+                </p>
+                <table>
+                    <tr><th>monitor / state</th><th>LCC_SW</th><th>LANDING in OSD</th></tr>
+                    <tr><td>my G420, factory DAT</td><td>14</td><td>yes</td></tr>
+                    <tr><td>my G420, after Final Setting</td><td>0</td><td>no</td></tr>
+                    <tr><td>Roger's AU G520</td><td>15</td><td>yes</td></tr>
+                </table>
+                <div class="box">
+                    <p>
+                        <b>LCC_SW = 0 turns the correction system off</b>, and with nothing left to control, the OSD drops
+                        the LANDING items. That's the whole symptom.
+                    </p>
+                </div>
+
+                <h4>finding #1: the finalise procedure writes it</h4>
+                <p>
+                    The <code>.prc</code> procedure files are fixed 128-byte records. The four G420 finalise procedures are
+                    nearly identical - they differ by two or three bytes, and one of those is at offset 484:
+                </p>
+                <table>
+                    <tr><th>procedure</th><th>used by</th><th>offset 484</th></tr>
+                    <tr><td><code>cr1_19fin_gb</code></td><td>CPD-G420</td><td><b>0</b></td></tr>
+                    <tr><td><code>cr1_19fin_bs</code></td><td>CPD-G420(SH), (EQ)</td><td>14</td></tr>
+                    <tr><td><code>cr1_19fin_jg</code></td><td>CPD-G420(J)</td><td><b>0</b></td></tr>
+                    <tr><td><code>cr1_fin_gbrd</code></td><td>CPD-G520, (J)</td><td>15</td></tr>
+                </table>
+                <p>
+                    Which procedure each model entry runs is in the <code>PRC_DATA</code> section of its <code>.mdl</code>
+                    file (<code>3540.mdl</code> for the plain G420, <code>3540S.mdl</code> for SH, and so on). The plain
+                    G420 entry maps Final Setting to <code>cr1_19fin_gb</code>, which writes 0. Exact value, exact procedure,
+                    differing exactly between the variants. Not a correlation this time.
+                </p>
+                <p>
+                    So my monitor left the factory with LCC switched on, and the moment I ran Final Setting under the model
+                    entry that matched my rear badge, it switched it off. Which means it's <b>not</b> a plain G420 as far as
+                    the EEPROM is concerned, regardless of what the sticker on the back says.
+                </p>
+                <p>
+                    Also worth knowing: the G520 only has one finalise path and it writes 15, so a G520 can't lose LANDING
+                    this way. The G420 is the odd one out.
+                </p>
+
+                <h4>finding #2: SH doesn't touch your calibration</h4>
+                <p>
+                    Obvious worry: if I've been on the wrong model entry this whole time, is part 1 invalid? No. Comparing
+                    the procedure mappings, only three entries differ between the plain and SH models:
+                </p>
+                <table>
+                    <tr><th>procedure</th><th>plain</th><th>SH</th></tr>
+                    <tr><td>max frequency</td><td><code>cr1_19max</code></td><td><code>cr1_19max_f</code></td></tr>
+                    <tr><td>landing</td><td><code>cr1_19ld</code></td><td><code>cr1_19ld_f</code></td></tr>
+                    <tr><td>finalise</td><td><code>cr1_19fin_gb</code></td><td><code>cr1_19fin_bs</code></td></tr>
+                </table>
+                <p>
+                    White balance is <code>cr1_19wb</code> under every entry, same file. So the WPB results stand and there's
+                    no reason to redo it (and wipe the UMT again..).
+                </p>
+                <p>
+                    The SH landing procedure is the interesting one - <code>cr1_19ld_f</code> has an <b>LCC Adjustment</b>
+                    step that the plain <code>cr1_19ld</code> doesn't have at all. If you've got purity issues in the corners
+                    once LCC is back on, that's the procedure to look at.
+                </p>
+
+                <h4>the fix</h4>
+                <div class="box">
+                    <ul>
+                        <li>back up your current DAT</li>
+                        <li>Model Sel &rarr; <b>CPD-G420(SH)</b></li>
+                        <li>run <b>Final Setting only</b>, with a 1600x1200 signal</li>
+                        <li>close every dialog with its own Exit button (same as part 1)</li>
+                        <li>power cycle</li>
+                    </ul>
+                </div>
+                <p>
+                    That runs <code>cr1_19fin_bs</code>, writes <code>LCC_SW = 14</code> back, and leaves COLOR and the ABL
+                    registers alone. LANDING came straight back. Way cleaner than hand-patching the byte in a DAT, because
+                    it's Sony's own procedure doing the write.
+                </p>
+                <p>
+                    From now on this monitor <b>always</b> gets finalised under (SH). Running the plain entry's Final Setting
+                    again just zeroes it again.
+                </p>
+
+                <h4>a correction to part 1</h4>
+                <p>
+                    In part 1 I said Final Setting writes nothing to your calibration and only flips the key-lock flags.
+                    For colour and ABL that's still true. But it <b>also</b> writes a destination config byte, and depending
+                    on which model entry you're on, that byte can switch off your earth-magnetism correction. "Run Final
+                    Setting" should have been "run Final Setting under the <b>right model entry</b>".
+                </p>
+                <p>
+                    Also, a small walk-back on my own theory: I originally read 14 as "the southern hemisphere value". Roger's
+                    Australian unit reads 15, other non-SH procedures write 14, and the OEM builds write 143. So that byte
+                    encodes destination more broadly than N/S. What actually matters is <b>0 = off</b>.
+                </p>
+
+                <h4>side quest: roger's monitor</h4>
+                <p>
+                    While all this was going on, Roger's G520 lost its geometry and auto-adjust after a WinDAS session we'd
+                    both assumed was read-only. It wasn't - his screenshot showed <b>"MPU All data"</b> with <b>Go</b>
+                    pressed, and that's a write to the monitor.
+                </p>
+                <p>
+                    Luckily his DAT was saved before that write (UMT fully populated, LCC_SW at 15), so the recovery is: select
+                    the plain CPD-G520 entry (not K, P or (J)), load the DAT to the set, Final Setting at 1600x1200, Exit buttons,
+                    power cycle. Same lesson as mine - <b>model selection matters on every write.</b>
+                </p>
+
+                <h4>odds and ends</h4>
+                <ul>
+                    <li><b>WinDAS on Windows 10/11:</b> the usual <code>activex.bat</code> registers MSFLXGRD.OCX in the wrong
+                        place. Copy it to <code>C:\Windows\SysWOW64\</code> and register it with the 32-bit
+                        <code>C:\Windows\SysWOW64\regsvr32.exe</code>. WinDAS is 32-bit, it needs the 32-bit registration.</li>
+                    <li><b>the i1Display Pro diffuser has a magnet in it.</b> Rotate it over the lens and you've got a magnet
+                        sitting on your aperture grille for the whole procedure. Clip it off and degauss after.</li>
+                    <li>I got an <code>ECS2 ERROR Code :12</code> around step 88 of my last WPB and clicked through it. No
+                        visible harm so far, but noting it in case someone else sees it.</li>
+                </ul>
+
+                <hr>
+
+                <h4>the short version</h4>
+                <div class="box">
+                    <ul>
+                        <li>LANDING missing from the OSD = <code>LCC_SW</code> (Reg_8_1 field 158) is 0</li>
+                        <li>check that value in your factory DAT <b>before</b> you finalise anything</li>
+                        <li>on a G420, the plain and (J) entries write 0. (SH) and (EQ) write 14</li>
+                        <li>the rear label doesn't tell you the destination. the internal label might</li>
+                        <li>WPB is the same file under every G420 entry - model choice only changes max freq, landing and finalise</li>
+                        <li>"MPU All data" + Go writes to the monitor</li>
+                        <li>back up your DAT before every write. every one.</li>
+                    </ul>
+                </div>
+                <p>
+                    So the twenty-five year old monitor is calibrated AND knows which hemisphere it lives in again.
+                    That should be the last winDAS post.. hopefully.
+                </p>
+
+                <!-- ============================================
+                     GALLERY - uncomment this section once you've got photos
+                     (e.g. OSD with LANDING back, the internal label).
+                     Same figure blocks as part 1.
+
+                <hr>
+
+                <h4>gallery</h4>
+                <p>
+                    Click any of them for the full-size version.
+                </p>
+
+                <div class="gallery">
+
+                    <figure>
+                        <a href="IMAGE_URL" target="_blank" rel="noopener">
+                            <img src="IMAGE_URL" alt="" loading="lazy">
+                        </a>
+                        <figcaption>caption</figcaption>
+                    </figure>
+
+                </div>
+                     ============================================ -->
+
+                <hr>
+                <ul>
+                    <li><a href="blog-g420.html">(PART 1)</a></li>
+                    <li><a href="blog.html">(BACK TO BLOG)</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+        <!-- END MAIN -->
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="sidebar">
+
+            <h3>Today</h3>
+            <!-- Calendar -->
+            <div class="calendar-container">
+                <header class="calendar-header">
+                    <p class="calendar-current-date"></p>
+                </header>
+
+                <div class="calendar-body">
+                    <ul class="calendar-weekdays">
+                        <li>Su</li><li>Mo</li><li>Tu</li><li>We</li><li>Th</li><li>Fr</li><li>Sa</li>
+                    </ul>
+                    <ul class="calendar-dates"></ul>
+                </div>
+
+                <script src="calendarsscript.js"></script>
+            </div>
+
+            <h3>Navigation</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="https://steamcommunity.com/id/emjaay/">Steam</a></li>
+                    <li><a href="https://www.youtube.com/@emjaay">Youtube</a></li>
+                    <li><a href="https://www.faceit.com/en/players/-emjaay">Faceit</a></li>
+                    <li><a href="https://open.spotify.com/artist/1hd1RSDAWlDVUuThOrz97I">Spotify</a></li>
+                    <li><a href="https://soundcloud.com/emjaays/">Soundcloud</a></li>
+                </ul>
+            </div>
+
+            <h3>Contact</h3>
+            <div class="sidebarbox">
+                <p>Socials</p>
+                <p>youtube: @emjaay</p>
+                <p>discord: @.emjaay</p>
+            </div>
+
+            <h3>uhh</h3>
+            <div class="sidebarbox">
+                <p>nothing here... yet.</p>
+            </div>
+
+        </div>
+        <!-- END RIGHT SIDEBAR -->
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>get gud.</p>
+    </div>
+
+</body>
+</html>
