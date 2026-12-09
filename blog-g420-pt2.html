@@ -225,25 +225,23 @@
                 </p>
 
                 <p>
-                    If you haven't read <a href="blog-g420.html">part 1</a>, start there. Short version: a dropped
-                    G420, way too many WPB passes, and eventually a tube that measures better than it did leaving the factory.
+                    If you haven't read <a href="blog-g420.html">part 1</a>, start there. Short version: G420 was damaged in transit, way too many WPB passes, and eventually a tube that measures better than it did leaving the factory.
                 </p>
                 <p>
                     I thought I was done. Then I went into the OSD to tweak the corners and the <b>LANDING</b> options
                     were just... gone. Not greyed out. Not moved. Gone. On top of that I had a faint green tint in the top right
-                    corner and a bow along the top edge that the geometry menu wouldn't fully pull out.
+                    corner and a bow along the top edge that the geometry menu wouldn't fully pull out...?
                 </p>
                 <p>
-                    Nobody on the internet had an answer for this one either.. so here's another month of my life
-                    in one blog post.
+                    Nobody on the internet had an answer for this one either.. so here's another another writeup. (If anyone ever reads this and has the same issue, the solution is below)
                 </p>
 
                 <h4>what landing actually is</h4>
                 <p>
                     The earth's magnetic field bends the electron beams on their way to the screen. How much, and which way,
-                    depends on where on the planet the monitor is sitting - so Sony built hemisphere-specific variants of
+                    depends on where on the planet the monitor is sitting so Sony built hemisphere-specific variants of
                     these monitors. The G520 service manual literally lists US, Canadian, N. Hemisphere, S. Hemisphere and
-                    Equator models on the title page.
+                    Equator models on the title page, but not for the G420. Also there is nothing on the inside or outside of the chassis to state otherwise.
                 </p>
                 <p>
                     The CR1 chassis has an earth-magnetism correction system (Sony calls it <b>LCC</b> in the service data),
@@ -259,11 +257,11 @@
                     <li><b>the model selection / destination byte.</b> WinDAS has a destination byte in the model data
                         (<code>N</code> / <code>S</code> / <code>0</code> / <code>J</code>), and the G420 has four entries in
                         the model list: plain CPD-G420, (SH), (EQ) and (J). My rear label has no suffix, so I'd been using the
-                        plain entry for everything. Seemed suspicious.. but then Roger's monitor came into it.</li>
-                    <li><b>"LANDING is SH-only".</b> Dead. Roger has an Australian CPD-G520 - the <b>internal</b> label reads
+                        plain entry for everything. Seemed suspicious.. but then a friend of mine - Roger - had his monitor come into the picture.</li>
+                    <li><b>"LANDING is SH-only".</b> Roger has an Australian CPD-G520 the <b>internal</b> label reads
                         <code>CPD-G520/1 AU1</code> - and it shows up in WinDAS as a plain CPD-G520 with no hemisphere suffix.
                         It has LANDING. So the menu isn't tied to which model entry you pick.</li>
-                    <li><b>the Reg_8_4 block.</b> Dead. Final Setting had zeroed a factory block in <code>Reg_8_4</code> on my
+                    <li><b>the Reg_8_4 block.</b> Final Setting had zeroed a factory block in <code>Reg_8_4</code> on my
                         monitor, which looked like a great suspect. Roger's has that block zeroed too and still has LANDING.</li>
                     <li><b>correlating DAT files.</b> I diffed mine against the two LANDING-present files I had and patched a
                         single flag byte that differed. That's n=3 and one of them is a different model.. it's a guess, not a
