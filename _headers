@@ -15,3 +15,6 @@
 
 /lab.js
   Content-Type: text/javascript; charset=utf-8
+
+/counter.js
+  Content-Type: text/javascript; charset=utf-8
