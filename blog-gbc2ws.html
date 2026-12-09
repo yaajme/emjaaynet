@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>-emjaay- / gbc2ws</title>
+
+    <meta name="description" content="Statically recompiling Pokémon Silver from Game Boy Color to run natively on the WonderSwan Color / SwanCrystal.">
+    <meta name="theme-color" content="#6a4fbf">
+
+    <!-- Social sharing preview -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="gbc2ws — Pokémon Silver on a WonderSwan">
+    <meta property="og:description" content="SM83 to x86-16, ahead of time. No emulator.">
+    <meta property="og:image" content="https://i.postimg.cc/QCYxtTGh/Untitled-1.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="https://i.postimg.cc/ZR2SpzKq/pillico.png">
+    <link rel="stylesheet" href="millenniumlayout.css" type="text/css" media="all">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.upset.dev">
+    <link href="https://fonts.upset.dev/css2?family=WindSong:wght@400;500&family=Zen+Kaku+Gothic+Antique&display=swap" rel="stylesheet">
+
+    <!-- page-scoped tweaks so long posts stay readable in the 350px column -->
+    <style>
+        .post {
+            text-align: left;
+            line-height: 1.45;
+        }
+
+        .post h4 {
+            margin: 20px 0 6px;
+            font-size: 10pt;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 0 rgba(26, 15, 43, 0.25);
+        }
+
+        .post h4::before {
+            content: "\203A ";   /* U+203A single right guillemet */
+        }
+
+        .post p {
+            margin: 0 0 10px;
+        }
+
+        .post ul {
+            margin: 0 0 10px;
+            line-height: 1.35;
+        }
+
+        .post .meta {
+            font-size: 8.5pt;
+            margin-bottom: 16px;
+        }
+
+        .post .box {
+            border: 1px solid var(--dark-color);
+            background-color: var(--medium-color);
+            padding: 8px 10px;
+            margin: 0 0 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .post .box p:last-child,
+        .post .box ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .post table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8.5pt;
+            margin: 0 0 12px;
+        }
+
+        .post th,
+        .post td {
+            border: 1px solid var(--dark-color);
+            padding: 3px 5px;
+            text-align: left;
+        }
+
+        .post th {
+            background-color: var(--medium-color);
+        }
+
+        .post code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9pt;
+        }
+
+        .post hr {
+            border: none;
+            border-top: 1px dotted var(--dark-color);
+            margin: 22px 0;
+        }
+
+        /* gallery - drop <figure> blocks into .gallery and they tile themselves */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 12px;
+        }
+
+        .gallery figure {
+            width: calc(50% - 4px);
+            margin: 0;
+            border: 1px solid var(--dark-color);
+            background-color: var(--medium-color);
+            padding: 5px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* add class="wide" to a figure to make it full width */
+        .gallery figure.wide {
+            width: 100%;
+        }
+
+        .gallery img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--dark-color);
+        }
+
+        .gallery figcaption {
+            font-size: 8pt;
+            line-height: 1.3;
+            margin-top: 4px;
+            text-align: left;
+        }
+
+        /* strip the guillemets from image links so they don't sit next to a photo */
+        .gallery a::before,
+        .gallery a::after {
+            content: none;
+        }
+
+        @media (max-width: 720px) {
+            .gallery figure {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header">
+        <a href="index.html"><img src="https://i.postimg.cc/QCYxtTGh/Untitled-1.png" alt="emjaay header logo"></a>
+    </div>
+
+    <div class="container">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="sidebar">
+
+            <h3>About me</h3>
+            <div class="sidebarbox">
+                <img src="https://i.postimg.cc/HsPVWfdS/411869e23cfdd15bd36748b7ba6f868600702658-full.jpg" id="profilepic" alt="profile icon" loading="lazy">
+                <p>
+                    <b>Name:</b> emjaay<br>
+                    <b>Age:</b> 26<br>
+                    <b>Singer / Songwriter</b>
+                </p>
+            </div>
+
+            <h3>Listening</h3>
+            <div class="music marquee">
+                <span>
+                    <img src="https://i.postimg.cc/52gWpCNT/a-audio.gif" alt="audio icon" loading="lazy">
+                    gone with the wind - architects
+                </span>
+            </div>
+
+            <h3>Posts</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li><a href="blog.html">all posts</a></li>
+                </ul>
+            </div>
+
+            <h3>Updates</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li>09.12.2026: gbc2ws post</li>
+                    <li>09.12.2026: winDAS hell pt.2</li>
+                    <li>18.08.2026: added a blog!</li>
+                    <li>09.07.2026: migrated to emjaay.net</li>
+                    <li>10.06.2026: Added collections!</li>
+                    <li>15.11.2025: New layout.</li>
+                    <li>15.11.2025: site made in neocities..</li>
+                </ul>
+            </div>
+
+            <h3>Visitors</h3>
+            <!-- CuterCounter -->
+            <a href="https://smallcounter.com">
+                <img src="https://smallcounter.com/count.php?c_style=123&id=1763185424" alt="web counter" loading="lazy">
+            </a>
+            <br>
+            <a href="https://smallcounter.com" style="font-size:9px;">hit counter</a>
+            <br>
+
+        </div>
+        <!-- END LEFT SIDEBAR -->
+
+        <!-- MAIN CONTENT -->
+        <div class="main">
+
+            <h3>blog;</h3>
+            <br>
+            <ul>
+                <li><a href="blog.html">(BACK TO BLOG)</a></li>
+            </ul>
+            <br><br>
+
+            <div class="post" id="gbc2ws">
+
+                <h3>gbc2ws;</h3>
+                <p class="meta">
+                    09.12.2026 &mdash; pok&eacute;mon silver / game boy color &rarr; wonderswan color / static recompilation
+                </p>
+
+                <p>
+                    I own a SwanCrystal. It's one of the nicer handhelds ever made and it has basically no games anyone outside
+                    Japan has heard of. So naturally I asked the obvious question: can I make a Game Boy Color game run on it?
+                    Natively, no emulation with actual ws code.
+                </p>
+                <p>
+                    Turns out the answer is yes, if you're willing to translate the entire game ahead of time. This is gbc2ws -
+                    a static recompiler that turns Pok&eacute;mon Silver into a <code>.ws</code> ROM.
+                </p>
+
+                <h4>why not just emulate it</h4>
+                <table>
+                    <tr><th></th><th>game boy color</th><th>wonderswan color</th></tr>
+                    <tr><td>cpu</td><td>SM83 @ 4.19 MHz</td><td>NEC V30MZ (x86-16) @ 3.072 MHz</td></tr>
+                    <tr><td>ram</td><td>32 KB WRAM + 16 KB VRAM</td><td>64 KB total, shared</td></tr>
+                    <tr><td>screen</td><td>160x144</td><td>224x144</td></tr>
+                </table>
+                <p>
+                    An emulator burns something like 10&ndash;40 host cycles per guest instruction. The WonderSwan is
+                    <b>slower</b> than the thing it'd be emulating. Translating on the fly is out too, there's no RAM to hold the
+                    translated code. So the only option is doing the whole translation on a PC beforehand and shipping a ROM that's
+                    just... x86 code that behaves like Pok&eacute;mon Silver.
+                </p>
+
+                <h4>why it's even possible</h4>
+                <p>
+                    A few things line up suspiciously well:
+                </p>
+                <ul>
+                    <li><b>same tile format.</b> GB and WS 2bpp tiles are the same layout. Graphics copy across almost for free.</li>
+                    <li><b>same height.</b> Both are 144 lines tall, so the 160px GB image just sits in the middle of the 224px WS
+                        screen with black bars either side. No scaling.</li>
+                    <li><b>the registers fit.</b> The SM83's 8-bit register pairs map straight onto x86's:</li>
+                </ul>
+                <table>
+                    <tr><th>SM83</th><th>V30MZ</th></tr>
+                    <tr><td>A</td><td>AL</td></tr>
+                    <tr><td>B / C</td><td>CH / CL</td></tr>
+                    <tr><td>D / E</td><td>DH / DL</td></tr>
+                    <tr><td>H / L</td><td>BH / BL</td></tr>
+                    <tr><td>flags Z / H / C</td><td>x86 ZF / AF / CF</td></tr>
+                    <tr><td>flag N</td><td>a byte in RAM</td></tr>
+                </table>
+                <p>
+                    HL landing on BX is the lucky one - BX is a valid x86 base register, so <code>ld a,[hl]</code> becomes
+                    <code>mov al,[bx]</code>. One instruction for one instruction.
+                </p>
+
+                <h4>the setup</h4>
+                <ul>
+                    <li>my own Silver dump</li>
+                    <li>pret's <code>pokegold</code> disassembly, rebuilt with RGBDS until the SHA-1 matched my cart byte for byte</li>
+                    <li>PyBoy running the original as the reference</li>
+                    <li>a custom WS test harness (Unicorn) for automated runs</li>
+                    <li>MesenCE as the "real" emulator check</li>
+                    <li>NASM for the WS side</li>
+                </ul>
+                <p>
+                    The disassembly is the cheat code here. The hardest problem in static recompilation is knowing what's code and
+                    what's data, and pret already solved that for Silver with full labels. Without it this would be a different
+                    (much worse) project.
+                </p>
+
+                <h4>the translator</h4>
+                <p>
+                    Every SM83 instruction gets turned into x86-16. The naive version produced 703 KB of translated code. The trick
+                    that matters is <b>flag liveness</b>: most flag results on the GB get overwritten before anything reads them, so
+                    you don't need to compute them. Doing that analysis across the whole program (including through calls) took
+                    it down to <b>539 KB</b>, against a floor of 492 KB if you ignored flags completely.
+                </p>
+                <p>
+                    How I know the CPU translation is correct:
+                </p>
+                <ul>
+                    <li><b>SingleStepTests:</b> 499 of 500 opcodes pass all 1,000 cases each. The one "fail" is
+                        <code>STOP</code>, which the suite treats as 1 byte and RGBDS emits as 2. Doesn't matter.</li>
+                    <li><b>fuzzing:</b> 100,000 random blocks with random flag liveness, checked against a reference SM83 interpreter.</li>
+                    <li><b>poison check:</b> randomise every flag the analysis says is dead, run the real game in PyBoy, compare
+                        screen and RAM hashes against an untouched run. If the liveness is wrong, it diverges.</li>
+                </ul>
+
+                <h4>memory</h4>
+                <p>
+                    The GB has one flat 16-bit address space with ROM, VRAM, RAM and I/O all in it. The WonderSwan doesn't. Any address
+                    known at compile time gets resolved then; anything dynamic goes through a fast path or the runtime.
+                </p>
+                <table>
+                    <tr><th>GB range</th><th>what happens on WS</th></tr>
+                    <tr><td><code>0000&ndash;7FFF</code></td><td>ROM, read straight from the GB image in the WS ROM (switchable bank via ES)</td></tr>
+                    <tr><td><code>8000&ndash;9FFF</code></td><td>VRAM, converted into WS tiles and maps</td></tr>
+                    <tr><td><code>A000&ndash;BFFF</code></td><td>cart save RAM</td></tr>
+                    <tr><td><code>C000&ndash;DFFF</code></td><td>WRAM, identity-mapped - costs nothing</td></tr>
+                    <tr><td><code>FE00&ndash;FE9F</code></td><td>sprite table shadow</td></tr>
+                    <tr><td><code>FF00&ndash;FFFF</code></td><td>I/O traps + remapped HRAM (it collides with WS palette RAM)</td></tr>
+                </table>
+
+                <h4>calls and returns</h4>
+                <p>
+                    You'd think <code>call</code> &rarr; <code>call</code> and <code>ret</code> &rarr; <code>ret</code>. Nope.
+                    Pok&eacute;mon reads and rewrites its own return addresses - there are jump tables that work by calling a function
+                    which pops the return address to find the table sitting right after the call.
+                </p>
+                <div class="box">
+                    <p>
+                        <b>the fix:</b> keep the GB stack exactly as the GB would have it, and run a second "shadow" stack next to it that
+                        remembers where the native code should return to. On <code>ret</code>, if the GB address matches the shadow
+                        entry, jump straight back. If the game has messed with it, look it up in dispatch tables instead.
+                    </p>
+                </div>
+
+                <h4>the runtime</h4>
+                <p>
+                    The other half is a runtime that pretends to be Game Boy hardware:
+                </p>
+                <ul>
+                    <li><b>video:</b> GB tiles map 1:1 onto WS tiles, the two GB background maps become WS maps, the window gets
+                        mirrored with the pillarbox borders, and GBC palettes get converted from 15-bit to 12-bit colour.</li>
+                    <li><b>interrupts:</b> the WS runs at ~75 Hz, so the GB's VBlank handler runs on 4 of every 5 WS frames
+                        (~60.4 Hz), on its own private stack.</li>
+                    <li><b>cart hardware:</b> MBC3 bank switching and the RTC. If the cart has a clock chip it uses it; otherwise the
+                        time is saved to save RAM every minute (and pauses while the console's off).</li>
+                    <li><b>sound:</b> GB sound register writes get mapped onto the WS's 4 wavetable channels.</li>
+                    <li><b>raster effects:</b> the battle slide-ins, transitions and the wavy intro scenes change scroll mid-frame. The
+                        WS HBlank timer firing every line handles those.</li>
+                    <li><b>native replacements:</b> a couple of hot routines (the BG map updater and the OAM DMA stub Silver copies into
+                        HRAM) are rewritten natively, same results.</li>
+                    <li><b>error trap:</b> if anything goes wrong you get a solid red screen, with the error code, address and bank
+                        written to RAM <code>0x0480</code>.</li>
+                </ul>
+
+                <h4>bugs worth mentioning</h4>
+                <p>
+                    I saw a LOT of red screens. The good ones:
+                </p>
+                <ul>
+                    <li><b>code hidden in the dialogue.</b> Red screen right after setting the clock on a new game. Some of Silver's
+                        text has little bits of program code embedded in it, and the recompiler never found them. Fixed by rebuilding the
+                        disassembly with markers on each one (still byte-identical to my dump).</li>
+                    <li><b>the sound engine running away.</b> I was delivering VBlank interrupts while the game had the screen switched
+                        off. Real hardware never does that. During map loads the sound code ended up running twice at once and wandered
+                        off through memory.</li>
+                    <li><b>three interrupt timing races</b> in my own runtime, where an interrupt landing on exactly the wrong
+                        instruction corrupted a return address. Random crashes, the worst kind. Two of them would've hit real hardware.</li>
+                    <li><b>stack tricks.</b> Some of Silver's VRAM copy routines point SP at data to copy faster. So the interrupt stack
+                        had to move somewhere Silver treats as RAM, and code reachable from those routines can't write below SP.</li>
+                    <li><b>speaker clipping.</b> The WS speaker sums left and right before the volume shift, so four channels at full
+                        volume clipped. Shift value <code>0x0D</code> &rarr; <code>0x0F</code>. Headphones are a separate path and were fine.</li>
+                    <li><b>save RAM was slow.</b> Every save RAM access was taking a detour through the runtime to check bank/enable/RTC.
+                        That's the path battle animations and Pok&eacute;mon pictures use. Now it caches the segment and goes direct.</li>
+                </ul>
+
+                <h4>controls</h4>
+                <p>
+                    No D-pad on a WonderSwan, so:
+                </p>
+                <table>
+                    <tr><th>GB</th><th>WS</th></tr>
+                    <tr><td>D-pad</td><td>X1 up / X2 right / X3 down / X4 left</td></tr>
+                    <tr><td>A / B</td><td>A / B</td></tr>
+                    <tr><td>Start</td><td>Start</td></tr>
+                    <tr><td>Select</td><td>Y1</td></tr>
+                </table>
+
+                <h4>where it's at</h4>
+                <p>
+                    Current build is <b>v6</b>. In emulators:
+                </p>
+                <ul>
+                    <li>boot, intro, title screen, new game and the clock setup</li>
+                    <li>starter selection, wild battles, catching, levelling, story progress</li>
+                    <li>saving and Continue, clock included, all in 32 KB</li>
+                    <li>a regression run that loaded a save in each of the game's <b>360 maps</b> with random play and battles - no
+                        crashes</li>
+                </ul>
+                <p>
+                    Still approximate or untested:
+                </p>
+                <ul>
+                    <li><b>speed on real hardware.</b> Emulators are forgiving. The V30MZ is the big unknown.</li>
+                    <li>a couple of frames of the battle slide-in still flicker</li>
+                    <li>tall grass - the WS can't do "sprite behind background" the way the GB does, so it's faked by hiding sprite
+                        pixels where the tile underneath is mostly solid</li>
+                    <li>the red error screen is useless on real hardware since you can't read RAM, so on-screen error codes are next</li>
+                </ul>
+
+                <h4>for the hex people</h4>
+                <table>
+                    <tr><th>offset</th><th>contents</th></tr>
+                    <tr><td><code>0x000000&ndash;0x1FFFFF</code></td><td>the original GB ROM (the game reads its data from here)</td></tr>
+                    <tr><td><code>0x200000&ndash;</code></td><td>dispatch tables</td></tr>
+                    <tr><td><code>0x340000&ndash;0x3FFFFF</code></td><td>runtime + translated code</td></tr>
+                    <tr><td>last 16 bytes</td><td>WS header + checksum</td></tr>
+                </table>
+                <p>
+                    4 MB total, so you need a flashcart that does 32 Mbit ROMs with battery-backed save RAM. Bonus points for a
+                    real-time clock.
+                </p>
+
+                <div class="box">
+                    <p>
+                        <b>no, I'm not sharing the ROM.</b> The tool contains no game data, but anything it outputs is Nintendo's
+                        game. Dump your own cart.
+                    </p>
+                </div>
+
+                <h4>what's next</h4>
+                <ul>
+                    <li><b>a flashcart.</b> The nileswan is out of stock, so I'm building my own. That's its own post.</li>
+                    <li><b>running it on my SwanCrystal.</b> The real test.</li>
+                    <li><b>other games.</b> Silver had pret. Most games don't. The plan is coverage-guided disassembly (run the game,
+                        record what's code) with an SM83 interpreter fallback for anything it misses - tested on Silver first, because
+                        pret gives a ground truth to check against.</li>
+                    <li>maybe mono WonderSwan support, though the memory layout makes that its own problem.</li>
+                </ul>
+
+                <hr>
+
+                <h4>the short version</h4>
+                <div class="box">
+                    <ul>
+                        <li>emulating a GBC on a WonderSwan is impossible. recompiling it ahead of time isn't</li>
+                        <li>same tile format, same screen height, registers map 1:1</li>
+                        <li>a community disassembly is what makes code discovery solvable</li>
+                        <li>flag liveness analysis is where the size and speed come from</li>
+                        <li>keep the GB stack exact, Pok&eacute;mon messes with return addresses</li>
+                        <li>test the CPU translation to death before you touch the game</li>
+                        <li>v6 survives all 360 maps in emulators. hardware is next</li>
+                    </ul>
+                </div>
+                <p>
+                    As far as I know nobody's done GB-on-WonderSwan before. Pok&eacute;mon Silver on a SwanCrystal. Seems
+                    right somehow.
+                </p>
+
+                <!-- ============================================
+                     GALLERY - uncomment once you've got screenshots
+                     (title screen, starter pick, a battle, red error screen).
+                     Same figure blocks as the winDAS posts.
+
+                <hr>
+
+                <h4>gallery</h4>
+                <p>
+                    Click any of them for the full-size version.
+                </p>
+
+                <div class="gallery">
+
+                    <figure>
+                        <a href="IMAGE_URL" target="_blank" rel="noopener">
+                            <img src="IMAGE_URL" alt="" loading="lazy">
+                        </a>
+                        <figcaption>caption</figcaption>
+                    </figure>
+
+                </div>
+                     ============================================ -->
+
+                <hr>
+                <ul>
+                    <li><a href="blog.html">(BACK TO BLOG)</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+        <!-- END MAIN -->
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="sidebar">
+
+            <h3>Today</h3>
+            <!-- Calendar -->
+            <div class="calendar-container">
+                <header class="calendar-header">
+                    <p class="calendar-current-date"></p>
+                </header>
+
+                <div class="calendar-body">
+                    <ul class="calendar-weekdays">
+                        <li>Su</li><li>Mo</li><li>Tu</li><li>We</li><li>Th</li><li>Fr</li><li>Sa</li>
+                    </ul>
+                    <ul class="calendar-dates"></ul>
+                </div>
+
+                <script src="calendarsscript.js"></script>
+            </div>
+
+            <h3>Navigation</h3>
+            <div class="sidebarbox">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="https://steamcommunity.com/id/emjaay/">Steam</a></li>
+                    <li><a href="https://www.youtube.com/@emjaay">Youtube</a></li>
+                    <li><a href="https://www.faceit.com/en/players/-emjaay">Faceit</a></li>
+                    <li><a href="https://open.spotify.com/artist/1hd1RSDAWlDVUuThOrz97I">Spotify</a></li>
+                    <li><a href="https://soundcloud.com/emjaays/">Soundcloud</a></li>
+                </ul>
+            </div>
+
+            <h3>Contact</h3>
+            <div class="sidebarbox">
+                <p>Socials</p>
+                <p>youtube: @emjaay</p>
+                <p>discord: @.emjaay</p>
+            </div>
+
+            <h3>uhh</h3>
+            <div class="sidebarbox">
+                <p>nothing here... yet.</p>
+            </div>
+
+        </div>
+        <!-- END RIGHT SIDEBAR -->
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>get gud.</p>
+    </div>
+
+</body>
+</html>
